@@ -1,0 +1,7 @@
+package com.example.dms;
+import org.springframework.web.bind.annotation.*;
+import java.util.Map;
+@RestController class HealthController {
+ @GetMapping("/health") Map<String,String> health(){return Map.of("status","ok","service","secure-dms-java-api");}
+ @GetMapping("/") String index(){return "<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width'><title>Secure DMS</title><link rel='stylesheet' href='/app.css'></head><body><main><h1>Secure DMS</h1><p>Organization Document Management</p><section><h2>Create account</h2><input id='ru' placeholder='Username'><input id='rp' type='password' placeholder='Password (12+ characters)'><input id='re' placeholder='Email'><input id='ro' placeholder='Organization'><button onclick='register()'>Register</button></section><section><h2>Sign in</h2><input id='lu' placeholder='Username'><input id='lp' type='password' placeholder='Password'><button onclick='login()'>Login</button><input id='otp' placeholder='2FA code'><button onclick='verify()'>Verify 2FA</button><button onclick='setup()'>Set up 2FA</button><input id='enablecode' placeholder='Code to enable 2FA'><button onclick='enable()'>Enable 2FA</button></section><section><h2>Documents</h2><input id='file' type='file' accept='.pdf,.jpg,.jpeg,.png'><button onclick='upload()'>Upload</button><button onclick='loadDocs()'>Refresh</button><div id='docs'></div></section><pre id='out'>Ready.</pre></main><script src='/app.js'></script></body></html>";}
+}

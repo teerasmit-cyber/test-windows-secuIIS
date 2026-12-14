@@ -1,0 +1,14 @@
+.env
+*.p12
+*.pfx
+*.pem
+*.key
+storage/
+db-data/
+certificates/
+__pycache__/
+.pytest_cache/
+target/
+.idea/
+.vscode/
+.DS_Store
